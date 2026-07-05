@@ -889,7 +889,14 @@ namespace myxml
 
     class xml;
     class version;
-    class formatter;
+    class attribute;
+
+#ifndef MYXML_NO_XPATH
+	class xpath_node;
+	class xpath_node_set;
+	class xpath_query;
+	class xpath_variable_set;
+#endif // MYXML_NO_XPATH
 
 #ifndef MYXML_NO_EXCEPTIONS
     class exception;
@@ -2001,6 +2008,16 @@ namespace myxml
     enum class node_t : uint8_t
     {
         unknown,
+        null,        // Empty (null) node handle
+        document,    // A document tree's absolute root
+        element,     // Element tag, i.e. '<node/>'
+        pcdata,      // Plain character data, i.e. 'text'
+        cdata,       // Character data, i.e. '<![CDATA[text]]>'
+        comment,     // Comment tag, i.e. '<!-- text -->'
+        pi,          // Processing instruction, i.e. '<?name?>'
+        declaration, // Document declaration, i.e. '<?xml version="1.0"?>'
+        doctype      // Document type declaration, i.e. '<!DOCTYPE doc>'
+
     };
 
     /** @} */
